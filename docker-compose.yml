@@ -1,7 +1,8 @@
 services:
   # ── PostgreSQL ────────────────────────────────────────────────────────────
   db:
-    image: postgres:16-alpine
+    # Pinned by digest (Dependabot moves it within 16: a new major is a data migration).
+    image: postgres:16.16-alpine3.24@sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d
     restart: unless-stopped
     environment:
       POSTGRES_DB:       xwall
